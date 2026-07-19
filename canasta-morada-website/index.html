@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tacos de canasta artesanales. Clásicos $17.50 | Gourmet $20.50 | Pedidos vía WhatsApp">
+    <meta name="keywords" content="tacos, cdmx, comida, delivery, canasta morada">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Canasta Morada | Tacos Artesanales CDMX">
+    <meta property="og:description" content="Tacos de canasta artesanales. Clásicos $17.50 | Gourmet $20.50">
+    <meta property="og:image" content="https://www.canastamorada.com/og-image.jpg">
+    <meta property="og:url" content="https://www.canastamorada.com">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Canasta Morada | Tacos Artesanales">
+    <meta name="twitter:description" content="Tacos de canasta. Pedidos vía WhatsApp">
+    
+    <title>Canasta Morada | Tacos Artesanales CDMX</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+        }
+
+        /* COLORES */
+        :root {
+            --morado: #B538A3;
+            --morado-600: #A3208F;
+            --morado-700: #91187B;
+            --morado-100: #F5E6FF;
+            --morado-200: #E6CCFF;
+            --azul: #5B3AC6;
+            --azul-600: #5229B5;
+            --azul-100: #E8E3FF;
+            --oro: #FFD700;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--morado) 0%, var(--azul) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .logo-circle {
+            width: 200px;
+            height: 200px;
+            background: var(--morado-100);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-circle-text {
+            text-align: center;
+        }
+
+        .logo-emoji {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--morado);
+            line-height: 1.2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .hero h1 .oro {
+            color: var(--oro);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, var(--morado-600) 0%, var(--azul-600) 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(181, 56, 163, 0.4);
+        }
+
+        .trust-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 30px;
+        }
+
+        /* MENU SECTION */
+        .menu {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .menu-header h2 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--morado);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .menu-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            border: 2px solid transparent;
+        }
+
+        .tab-btn.clasicos {
+            background: var(--morado-100);
+            color: var(--morado);
+        }
+
+        .tab-btn.clasicos.active {
+            background: var(--morado);
+            color: white;
+            box-shadow: 0 8px 20px rgba(181, 56, 163, 0.3);
+        }
+
+        .tab-btn.gourmet {
+            background: var(--azul-100);
+            color: var(--azul);
+        }
+
+        .tab-btn.gourmet.active {
+            background: var(--azul);
+            color: white;
+            box-shadow: 0 8px 20px rgba(91, 58, 198, 0.3);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, var(--morado-100) 0%, var(--azul-100) 100%);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--morado-200) 0%, var(--azul-100) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+        }
+
+        .product-price {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--oro);
+            color: var(--morado);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            color: var(--morado);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .product-info a {
+            display: block;
+            text-align: center;
+            background: var(--morado);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .product-info a:hover {
+            background: var(--morado-700);
+        }
+
+        /* MAYOREO */
+        .mayoreo {
+            background: linear-gradient(135deg, var(--morado-100) 0%, var(--azul-100) 100%);
+            border: 2px solid var(--morado);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .mayoreo h3 {
+            font-size: 1.8rem;
+            color: var(--morado);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .mayoreo p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* AGUAS FRESCAS */
+        .aguas {
+            background: var(--morado-100);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .aguas h3 {
+            font-size: 2rem;
+            color: var(--morado);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .aguas p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* CÓMO PEDIR */
+        .como-pedir {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .como-pedir h2 {
+            text-align: center;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--morado);
+            font-weight: 800;
+            margin-bottom: 50px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background: linear-gradient(135deg, var(--morado-50) 0%, var(--azul-50) 100%);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--morado);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .step h3 {
+            color: var(--morado);
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .step p {
+            color: #666;
+        }
+
+        /* CONTACTO */
+        .contacto {
+            background: linear-gradient(135deg, var(--morado-100) 0%, var(--azul-100) 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .contacto h2 {
+            font-size: 3rem;
+            color: var(--morado);
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-card-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .contact-card p {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-card strong {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--morado);
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, #4d0d5c 0%, #2d1a47 100%);
+            color: white;
+            padding: 50px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col h3 {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* ANIMACIONES */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: auto;
+                padding: 60px 20px;
+            }
+
+            .logo-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .logo-emoji {
+                font-size: 60px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .menu, .como-pedir {
+                padding: 60px 20px;
+            }
+
+            .mayoreo {
+                padding: 30px 20px;
+            }
+
+            .mayoreo h3 {
+                font-size: 1.4rem;
+            }
+
+            .contacto h2 {
+                font-size: 2rem;
+            }
+
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .step {
+                padding: 20px;
+            }
+        }
+
+        /* Fuente Google */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="logo-circle">
+                <div class="logo-circle-text">
+                    <span class="logo-emoji">🌮</span>
+                    <div class="logo-text">CANASTA<br>MORADA</div>
+                </div>
+            </div>
+
+            <h1>Tacos de Canasta<br><span class="oro">Artesanales</span></h1>
+            
+            <p>Hechos con ingredientes frescos y tradición.<br>Desde $17.50 | Mayoreo disponible</p>
+
+            <a href="https://wa.me/525539019632?text=Hola%20Canasta%20Morada%20quiero%20hacer%20un%20pedido" target="_blank" class="btn-whatsapp">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004c-1.762 0-3.41.6-4.776 1.699-.574.479-1.089 1.06-1.517 1.737-.622 1.001-.975 2.17-.975 3.45 0 .584.063 1.173.188 1.747l.426 2.234-.01.01 2.39 6.28c.309.81 1.109 1.34 1.99 1.34h.001c.88 0 1.68-.53 1.99-1.34l2.39-6.28-.01-.01.426-2.234c.125-.575.189-1.164.189-1.748 0-1.28-.353-2.449-.975-3.45-.428-.677-.943-1.258-1.517-1.737-1.367-1.1-3.015-1.7-4.777-1.7z"/>
+                </svg>
+                Ordenar por WhatsApp
+            </a>
+
+            <div class="trust-badge">
+                ✓ Entrega en CDMX | Mayoreo desde 100 tacos
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu" id="menu">
+        <div class="menu-header">
+            <h2>Nuestro Menú</h2>
+            <p>Tacos frescos hechos al momento. Elige entre nuestras opciones clásicas o gourmet</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn clasicos active" onclick="mostrarProductos('clasicos')">
+                Clásicos ($17.50)
+            </button>
+            <button class="tab-btn gourmet" onclick="mostrarProductos('gourmet')">
+                Gourmet ($20.50)
+            </button>
+        </div>
+
+        <div id="products-container" class="products-grid"></div>
+
+        <div class="mayoreo">
+            <h3>¿Pedidos Mayoristas?</h3>
+            <p>Clásicos desde $12 | Gourmet desde $15 (100+ tacos)</p>
+            <a href="https://wa.me/525539019632?text=Hola%20Canasta%20Morada%20me%20interesa%20un%20pedido%20mayorista" target="_blank" class="btn-whatsapp">
+                Consultar Mayoreo
+            </a>
+        </div>
+    </section>
+
+    <!-- AGUAS FRESCAS -->
+    <section class="aguas">
+        <h3>Aguas Frescas 🍵</h3>
+        <p>Sin azúcar añadida | Refrescantes y naturales</p>
+        <p style="font-weight: 600; color: var(--morado);">Consulta disponibilidad vía WhatsApp</p>
+    </section>
+
+    <!-- CÓMO PEDIR -->
+    <section class="como-pedir" id="como-pedir">
+        <h2>¿Cómo Ordenar?</h2>
+        <div class="steps">
+            <div class="step">
+                <span class="step-icon">📋</span>
+                <div class="step-number">1</div>
+                <h3>Elige tus Tacos</h3>
+                <p>Selecciona la cantidad y tipo que desees</p>
+            </div>
+            <div class="step">
+                <span class="step-icon">💬</span>
+                <div class="step-number">2</div>
+                <h3>Envía WhatsApp</h3>
+                <p>Cuéntanos tu pedido y ubicación</p>
+            </div>
+            <div class="step">
+                <span class="step-icon">🎉</span>
+                <div class="step-number">3</div>
+                <h3>Recibe tu Orden</h3>
+                <p>Tacos frescos listos para disfrutar</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="https://wa.me/525539019632?text=Hola%20Canasta%20Morada%20quiero%20hacer%20un%20pedido" target="_blank" class="btn-whatsapp" style="font-size: 1.2rem; padding: 20px 50px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004c-1.762 0-3.41.6-4.776 1.699-.574.479-1.089 1.06-1.517 1.737-.622 1.001-.975 2.17-.975 3.45 0 .584.063 1.173.188 1.747l.426 2.234-.01.01 2.39 6.28c.309.81 1.109 1.34 1.99 1.34h.001c.88 0 1.68-.53 1.99-1.34l2.39-6.28-.01-.01.426-2.234c.125-.575.189-1.164.189-1.748 0-1.28-.353-2.449-.975-3.45-.428-.677-.943-1.258-1.517-1.737-1.367-1.1-3.015-1.7-4.777-1.7z"/>
+                </svg>
+                Hacer Pedido Ahora
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+        <h2>¿Preguntas?</h2>
+        
+        <div class="contact-cards">
+            <a href="https://wa.me/525539019632" target="_blank" class="contact-card">
+                <div class="contact-card-icon">💬</div>
+                <p>WhatsApp</p>
+                <strong>55 3901 9632</strong>
+            </a>
+            <a href="https://instagram.com/canastamorada" target="_blank" class="contact-card">
+                <div class="contact-card-icon">📸</div>
+                <p>Instagram</p>
+                <strong>@canastamorada</strong>
+            </a>
+            <a href="https://tiktok.com/@canastamorada" target="_blank" class="contact-card">
+                <div class="contact-card-icon">🎵</div>
+                <p>TikTok</p>
+                <strong>@canastamorada</strong>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Canasta Morada</h3>
+                <p>Tacos artesanales de calidad. Hechos con tradición y amor.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Horarios</h3>
+                <p>Consulta disponibilidad<br>vía WhatsApp</p>
+            </div>
+            <div class="footer-col">
+                <h3>Zona de Cobertura</h3>
+                <p>Ciudad de México<br>Pedidos para mayoreo disponibles</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Canasta Morada. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de productos
+        const productos = {
+            clasicos: [
+                {
+                    id: 1,
+                    nombre: 'Tacos de Frijol',
+                    descripcion: 'Frijoles refritos cremosos con queso',
+                    precio: 17.50,
+                    emoji: '🌮'
+                },
+                {
+                    id: 2,
+                    nombre: 'Tacos de Chicharrón',
+                    descripcion: 'Chicharrón dorado y crujiente',
+                    precio: 17.50,
+                    emoji: '🌮'
+                },
+                {
+                    id: 3,
+                    nombre: 'Tacos de Papa',
+                    descripcion: 'Papa con queso y cebolla',
+                    precio: 17.50,
+                    emoji: '🌮'
+                }
+            ],
+            gourmet: [
+                {
+                    id: 4,
+                    nombre: 'Cochinita Pibil',
+                    descripcion: 'Cochinita con cebolla morada curtida',
+                    precio: 20.50,
+                    emoji: '🌮'
+                },
+                {
+                    id: 5,
+                    nombre: 'Chicharrón al Chipotle',
+                    descripcion: 'Frijoles con chicharrón y salsa chipotle',
+                    precio: 20.50,
+                    emoji: '🌮'
+                },
+                {
+                    id: 6,
+                    nombre: 'Papa con Chorizo',
+                    descripcion: 'Papa con chorizo artesanal',
+                    precio: 20.50,
+                    emoji: '🌮'
+                }
+            ]
+        };
+
+        // Variables globales
+        let categoriActual = 'clasicos';
+
+        // Función para mostrar productos
+        function mostrarProductos(categoria) {
+            categoriActual = categoria;
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.tab-btn.${categoria}`).classList.add('active');
+
+            // Renderizar productos
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            productos[categoria].forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-image">
+                        <span>${producto.emoji}</span>
+                        <span class="product-price">$${producto.precio.toFixed(2)}</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>${producto.nombre}</h3>
+                        <p>${producto.descripcion}</p>
+                        <a href="https://wa.me/525539019632?text=Hola%20Canasta%20Morada%20quiero%20${categoria === 'clasicos' ? 'tacos%20clásicos' : 'tacos%20gourmet'}%20de%20${producto.nombre.replace(/ /g, '%20')}" target="_blank">
+                            Pedir
+                        </a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Inicializar
+        mostrarProductos('clasicos');
+    </script>
+</body>
+</html>
